@@ -7,10 +7,10 @@
 - [x] `pnpm install` 並同步 16 份文件
 
 ## Phase 2 — 視覺系統、首頁與部署
-- [ ] 設計代幣 `custom.css` 與主題入口 `index.ts`
-- [ ] 首頁元件：Hero、NativeLayerDemo、FeatureBento、QuickstartTabs、ArchitectureStrip、PlatformMatrix
-- [ ] `docs/index.md` 與 `README.md`
-- [ ] `.github/workflows/deploy.yml`
+- [x] 設計代幣 `custom.css` 與主題入口 `index.ts`
+- [x] 首頁元件：Hero、NativeLayerDemo、FeatureBento、QuickstartTabs、ArchitectureStrip、PlatformMatrix
+- [x] `docs/index.md` 與 `README.md`
+- [x] `.github/workflows/deploy.yml`
 
 ## Phase 3 — 驗證
 - [ ] `pnpm typecheck && pnpm build`（0 死鏈、16 份文件）

@@ -2,7 +2,6 @@ import { defineConfig } from 'vitepress'
 
 const SITE_URL = 'https://aqutter.github.io/'
 const REPO_URL = 'https://github.com/Aqutter/aqutter'
-const DOCS_EDIT_URL = 'https://github.com/Aqutter/aqutter/edit/main/docs/'
 const FONTS_URL = 'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;700&display=swap'
 
 /** 側邊欄項目：路徑對應 docs/guide/ 下同步後的文件。 */
@@ -86,7 +85,8 @@ export default defineConfig({
     sidebarMenuLabel: '選單',
     returnToTopLabel: '回到頂端',
     editLink: {
-      pattern: ({ filePath }) => `${DOCS_EDIT_URL}${filePath.replace(/^guide\//, '')}`,
+      // 函式會被序列化進瀏覽器端程式，不能引用外層常數，網址必須寫在函式內
+      pattern: ({ filePath }) => `https://github.com/Aqutter/aqutter/edit/main/docs/${filePath.replace(/^guide\//, '')}`,
       text: '在 GitHub 上編輯此頁',
     },
     search: {

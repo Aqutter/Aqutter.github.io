@@ -10,7 +10,7 @@
     "dev": "pnpm sync:docs && vitepress dev docs",
     "build": "pnpm sync:docs && vitepress build docs",
     "preview": "vitepress preview docs",
-    "typecheck": "tsc --noEmit && vue-tsc --noEmit"
+    "typecheck": "vue-tsc --noEmit"
   },
   "devDependencies": {
     "@types/node": "22.10.7",

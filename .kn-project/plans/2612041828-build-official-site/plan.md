@@ -40,11 +40,11 @@
 無（單一 repo、單一層）。
 
 ## Impact Files
-- `package.json`、`tsconfig.json`、`pnpm-lock.yaml`、`.gitignore`（新增 `_upstream-aqutter/`）(new) — 專案相依與設定。
+- `package.json`、`tsconfig.json`、`pnpm-lock.yaml`、`pnpm-workspace.yaml`（允許 esbuild 安裝腳本）、`.gitignore`（新增 `_upstream-aqutter/`）(new) — 專案相依與設定。
 - `scripts/sync-docs.mjs` (new) — 文件同步與轉換。
 - `docs/.vitepress/config.ts`、`docs/index.md` (new) — 站台設定與首頁入口。
 - `docs/.vitepress/theme/index.ts`、`custom.css` (new) — 主題與設計代幣。
-- `docs/.vitepress/theme/components/*.vue` (new) — 首頁元件。
+- `docs/.vitepress/theme/components/*.vue`、`docs/.vitepress/theme/icons.ts`、`docs/.vitepress/theme/composables/useCopy.ts` (new) — 首頁元件、共用圖示與複製回饋。
 - `docs/public/*` (new) — 標誌與 favicon。
 - `.github/workflows/deploy.yml` (new) — Pages 部署。
 - `README.md` (new) — 本機執行說明。
