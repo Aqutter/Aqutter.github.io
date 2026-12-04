@@ -1,0 +1,7 @@
+node_modules/
+docs/.vitepress/cache/
+docs/.vitepress/dist/
+docs/guide/
+_upstream-aqutter/
+.DS_Store
+*.log
