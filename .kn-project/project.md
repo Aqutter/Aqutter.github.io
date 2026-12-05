@@ -5,7 +5,7 @@ Aqutter 框架的官方網站與文件站（`https://aqutter.github.io/`）：�
 
 ## 目前狀態
 
-專案已完成治理初始化，等待官網首頁、文件同步腳本與部署流程的建置計畫。
+已完成 VitePress 官網首頁、文件同步腳本與 GitHub Pages 部署流程；詳見[官網架構](wiki/platform/site-architecture.md)。
 
 ## 保留鐵則
 
