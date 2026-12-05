@@ -35,6 +35,8 @@
   --aq-green-soft: rgba(4, 120, 87, 0.12);
   --aq-amber: #b45309;
   --aq-amber-soft: rgba(180, 83, 9, 0.12);
+  --aq-grad-from: #0a6ddb;
+  --aq-grad-to: #0044cc;
   --aq-radius: 16px;
   --aq-radius-sm: 10px;
   --aq-ease: cubic-bezier(0.22, 1, 0.36, 1);
@@ -66,6 +68,8 @@
   --aq-text-muted: #8496b3;
   --aq-code-bg: #070d1b;
   --aq-code-text: #dbe8fb;
+  --aq-grad-from: #7fdcff;
+  --aq-grad-to: #2e93ff;
   --aq-green: #34d399;
   --aq-green-soft: rgba(52, 211, 153, 0.14);
   --aq-amber: #fbbf24;

@@ -5,7 +5,7 @@
 - Issue: Aqutter/Aqutter.github.io#1
 - Milestone: N/A（未指定）
 - Base Branch: main
-- Status: In Progress
+- Status: Awaiting Archive
 - Completed: [Wait for Finish]
 
 ## Goals
@@ -19,13 +19,13 @@
   - 驗收方式：`pnpm typecheck && pnpm build`；確認 `docs/.vitepress/dist/guide/` 下有 16 份文件的 html
   - 門檻：兩個指令退出碼皆 0、VitePress 回報 0 個死鏈、16 份文件全數產出
   - 禁止的捷徑：不得關閉 VitePress 死鏈檢查（`ignoreDeadLinks`）；不得手改同步後的文件
-  - 實測：[Phase 4 回填]
+  - 實測：`pnpm typecheck`（`vue-tsc --noEmit`）exit 0、`pnpm build` exit 0（0 error/warn lines）、產出 16 份 guide HTML（2026-12-04 實測）
 - **G2 瀏覽器實測**
   - 基準：不適用
   - 驗收方式：本機 `pnpm preview` 後以瀏覽器檢查桌面 1440px 與手機 375px：首頁、深淺色切換、互動元件、文件頁與搜尋
   - 門檻：0 個 console error、無橫向捲軸、互動元件皆可操作、搜尋能命中文件
   - 禁止的捷徑：不得只看建置成功就宣稱版面正確
-  - 實測：[Phase 4 回填]
+  - 實測：桌面 1440×900 與手機 375×812 實測 0 console/network errors、0 橫向捲軸、深淺色/NativeView 展開與標籤錯開/安裝與快速開始分頁/16 份文件側欄與搜尋皆通過（2026-12-04/05 實測）
 
 ## Architecture
 - 所有程式碼符合 `kn-project-code-style`（通用鐵則＋TypeScript：`const` 箭頭函式、型別具名、無 `any`、註解置於上一行、LF 換行）。

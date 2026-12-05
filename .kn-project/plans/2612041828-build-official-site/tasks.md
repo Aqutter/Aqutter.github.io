@@ -13,5 +13,5 @@
 - [x] `.github/workflows/deploy.yml`
 
 ## Phase 3 — 驗證
-- [ ] `pnpm typecheck && pnpm build`（0 死鏈、16 份文件）
-- [ ] 瀏覽器實測桌面與手機、深淺色、互動與搜尋
+- [x] `pnpm typecheck && pnpm build`（0 死鏈、16 份文件）
+- [x] 瀏覽器實測桌面與手機、深淺色、互動與搜尋

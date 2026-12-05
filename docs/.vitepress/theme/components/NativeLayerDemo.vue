@@ -268,8 +268,11 @@ const selectFromStage = (id: LayerId): void => {
 }
 
 /* 舞台：疊合時三層同面，展開時以等角視角拉開 */
+/* isolation 把 3D 變形限制在舞台自己的堆疊脈絡，展開後不會蓋住右側面板與導覽列 */
 .nl__stage {
   position: relative;
+  z-index: 0;
+  isolation: isolate;
   width: 100%;
   aspect-ratio: 16 / 12;
   perspective: 1100px;
@@ -337,6 +340,15 @@ const selectFromStage = (id: LayerId): void => {
   font-family: var(--vp-font-family-mono);
   font-size: 11.5px;
   color: var(--aq-text-2);
+}
+
+/* 疊合時三個標籤落在同一角，以不同高度錯開避免互相遮住 */
+.nl__layer--webview .nl__tag {
+  bottom: 82px;
+}
+
+.nl__layer--hud .nl__tag {
+  bottom: 46px;
 }
 
 /* 原生層：以向量繪製的簡化地圖 */
@@ -442,6 +454,8 @@ const selectFromStage = (id: LayerId): void => {
 
 /* 右側檢視面板 */
 .nl__panel {
+  position: relative;
+  z-index: 1;
   padding: 20px;
 }
 

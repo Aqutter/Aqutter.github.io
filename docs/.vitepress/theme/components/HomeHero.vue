@@ -163,17 +163,10 @@ const copyActive = (): Promise<void> => copy(`${INSTALL_COMMANDS[active.value]}\
 }
 
 .aq-hero__accent {
-  background: linear-gradient(120deg, var(--aq-from), var(--aq-to));
+  background: linear-gradient(120deg, var(--aq-grad-from), var(--aq-grad-to));
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  --aq-from: #0a6ddb;
-  --aq-to: #0044cc;
-}
-
-:global(.dark) .aq-hero__accent {
-  --aq-from: #7fdcff;
-  --aq-to: #2e93ff;
 }
 
 .aq-hero__lead {
