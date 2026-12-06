@@ -1,0 +1,10 @@
+window.WIKI_MANIFEST={
+"title":"Aqutter.github.io",
+"repoUrl":"https://github.com/Aqutter/Aqutter.github.io",
+"repoBranch":"main",
+"appflow":null,
+"pages":[
+"index.md",
+"platform/site-architecture.md",
+]
+};

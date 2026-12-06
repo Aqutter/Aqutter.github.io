@@ -1,0 +1,269 @@
+/* Aqutter 設計代幣：深色 OLED 為預設，淺色同步設計。品牌色取自官方標誌的青藍摺翼。 */
+
+:root {
+  --vp-font-family-base: 'Inter', 'Noto Sans TC', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --vp-font-family-mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+
+  --vp-c-bg: #f6f9ff;
+  --vp-c-bg-alt: #edf3fc;
+  --vp-c-bg-elv: #ffffff;
+  --vp-c-bg-soft: #e8f0fb;
+  --vp-c-brand-1: #0057c2;
+  --vp-c-brand-2: #0a6ddb;
+  --vp-c-brand-3: #0284ff;
+  --vp-c-brand-soft: rgba(2, 110, 219, 0.1);
+  --vp-c-text-1: #0b1220;
+  --vp-c-text-2: #334155;
+  --vp-c-text-3: #55657d;
+  --vp-c-divider: #d5e0f0;
+  --vp-c-gutter: #e3ebf7;
+
+  --aq-surface: #ffffff;
+  --aq-surface-hover: #f1f6fe;
+  --aq-border: #d5e0f0;
+  --aq-border-strong: #b7c9e4;
+  --aq-glow: rgba(2, 132, 255, 0.28);
+  --aq-text-1: #0b1220;
+  --aq-text-2: #334155;
+  --aq-text-muted: #55657d;
+  --aq-code-bg: #0b1424;
+  --aq-code-text: #dbe8fb;
+  --aq-accent-1: #22c5ff;
+  --aq-accent-2: #0284ff;
+  --aq-accent-3: #0044cc;
+  --aq-green: #047857;
+  --aq-green-soft: rgba(4, 120, 87, 0.12);
+  --aq-amber: #b45309;
+  --aq-amber-soft: rgba(180, 83, 9, 0.12);
+  --aq-grad-from: #0a6ddb;
+  --aq-grad-to: #0044cc;
+  --aq-radius: 16px;
+  --aq-radius-sm: 10px;
+  --aq-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --aq-shadow: 0 1px 2px rgba(11, 18, 32, 0.06), 0 12px 32px -16px rgba(2, 68, 204, 0.25);
+}
+
+.dark {
+  --vp-c-bg: #050914;
+  --vp-c-bg-alt: #080e1d;
+  --vp-c-bg-elv: #0d1629;
+  --vp-c-bg-soft: #0f1a30;
+  --vp-c-brand-1: #4cc6ff;
+  --vp-c-brand-2: #1fa8ff;
+  --vp-c-brand-3: #0284ff;
+  --vp-c-brand-soft: rgba(76, 198, 255, 0.14);
+  --vp-c-text-1: #e8f0fc;
+  --vp-c-text-2: #b2c1d9;
+  --vp-c-text-3: #8496b3;
+  --vp-c-divider: #16233d;
+  --vp-c-gutter: #0a1224;
+
+  --aq-surface: #0b1424;
+  --aq-surface-hover: #101d34;
+  --aq-border: #1a2a47;
+  --aq-border-strong: #27406b;
+  --aq-glow: rgba(34, 197, 255, 0.32);
+  --aq-text-1: #e8f0fc;
+  --aq-text-2: #b2c1d9;
+  --aq-text-muted: #8496b3;
+  --aq-code-bg: #070d1b;
+  --aq-code-text: #dbe8fb;
+  --aq-grad-from: #7fdcff;
+  --aq-grad-to: #2e93ff;
+  --aq-green: #34d399;
+  --aq-green-soft: rgba(52, 211, 153, 0.14);
+  --aq-amber: #fbbf24;
+  --aq-amber-soft: rgba(251, 191, 36, 0.14);
+  --aq-shadow: 0 1px 0 rgba(255, 255, 255, 0.03) inset, 0 24px 48px -24px rgba(0, 0, 0, 0.7);
+}
+
+/* 導覽列：半透明毛玻璃，只用於背景消散，不當裝飾 */
+.VPNav .VPNavBar:not(.has-sidebar) {
+  background-color: color-mix(in srgb, var(--vp-c-bg) 78%, transparent);
+  backdrop-filter: blur(14px) saturate(1.4);
+}
+
+.VPNavBar.home .divider-line,
+.VPNavBar:not(.has-sidebar) .divider-line {
+  background-color: var(--aq-border);
+}
+
+/* 文件內容 */
+.vp-doc h1,
+.vp-doc h2,
+.vp-doc h3 {
+  letter-spacing: -0.01em;
+}
+
+.vp-doc a {
+  text-underline-offset: 3px;
+}
+
+.vp-doc table {
+  display: table;
+  width: 100%;
+}
+
+.vp-doc div[class*='language-'] {
+  border: 1px solid var(--aq-border);
+  border-radius: var(--aq-radius-sm);
+}
+
+.vp-doc :not(pre) > code {
+  border: 1px solid var(--aq-border);
+}
+
+/* 鍵盤焦點：所有互動元素皆可見 */
+:focus-visible {
+  outline: 2px solid var(--vp-c-brand-2);
+  outline-offset: 2px;
+}
+
+/* 首頁全寬頁面：移除 VitePress 預設內距，由各區塊自行控制 */
+.VPPage:has(.aq-home) {
+  padding: 0;
+}
+
+/* ── 首頁共用樣式 ── */
+
+.aq-home {
+  color: var(--aq-text-1);
+  overflow-x: clip;
+}
+
+.aq-container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.aq-section {
+  padding: 88px 0;
+}
+
+.aq-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  color: var(--vp-c-brand-1);
+}
+
+.aq-h2 {
+  margin: 12px 0 0;
+  padding: 0;
+  border: 0;
+  font-size: clamp(28px, 4vw, 40px);
+  line-height: 1.2;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--aq-text-1);
+}
+
+.aq-lead {
+  margin: 14px 0 0;
+  max-width: 640px;
+  font-size: 17px;
+  line-height: 1.7;
+  color: var(--aq-text-2);
+}
+
+.aq-card {
+  background: var(--aq-surface);
+  border: 1px solid var(--aq-border);
+  border-radius: var(--aq-radius);
+  box-shadow: var(--aq-shadow);
+}
+
+.aq-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 22px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.2s var(--aq-ease), border-color 0.2s var(--aq-ease), box-shadow 0.2s var(--aq-ease), transform 0.2s var(--aq-ease);
+}
+
+.aq-btn:active {
+  transform: translateY(1px);
+}
+
+.aq-btn--primary {
+  color: #ffffff;
+  background: linear-gradient(135deg, #0a6ddb, #0044cc);
+  box-shadow: 0 10px 28px -12px var(--aq-glow);
+}
+
+.aq-btn--primary:hover {
+  box-shadow: 0 14px 32px -10px var(--aq-glow);
+}
+
+.dark .aq-btn--primary {
+  color: #04101f;
+  background: linear-gradient(135deg, #38b6ff, #0284ff);
+}
+
+.aq-btn--ghost {
+  color: var(--aq-text-1);
+  border-color: var(--aq-border-strong);
+  background: transparent;
+}
+
+.aq-btn--ghost:hover {
+  background: var(--aq-surface-hover);
+  border-color: var(--vp-c-brand-2);
+}
+
+.aq-code {
+  margin: 0;
+  padding: 16px 18px;
+  overflow-x: auto;
+  border: 1px solid var(--aq-border);
+  border-radius: var(--aq-radius-sm);
+  background: var(--aq-code-bg);
+  color: var(--aq-code-text);
+  font-family: var(--vp-font-family-mono);
+  font-size: 13px;
+  line-height: 1.75;
+  tab-size: 2;
+}
+
+.aq-code code {
+  font-family: inherit;
+  color: inherit;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  white-space: pre;
+}
+
+@media (max-width: 720px) {
+  .aq-section {
+    padding: 56px 0;
+  }
+
+  .aq-container {
+    padding: 0 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
